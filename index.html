@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="合同会社TFは、SNS集客・ブランディングを通じて企業や個人事業主の成長を伴走支援するコンサルティング会社です。" />
+  <title>合同会社TF | SNS集客コンサルティング</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans JP', 'sans-serif']
+          },
+          colors: {
+            ink: '#07111F',
+            night: '#0D1B2A',
+            navy: '#14213D',
+            mist: '#F5F8FC',
+            line: '#D9E2EF',
+            cyan: '#31D7D2',
+            violet: '#7C5CFF',
+            coral: '#FF7A8A',
+            gold: '#F8C14A'
+          },
+          boxShadow: {
+            soft: '0 24px 80px rgba(7, 17, 31, 0.10)',
+            glow: '0 0 60px rgba(49, 215, 210, 0.22)'
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-14px)' }
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '0% 50%' },
+              '100%': { backgroundPosition: '200% 50%' }
+            }
+          },
+          animation: {
+            float: 'float 7s ease-in-out infinite',
+            shimmer: 'shimmer 5s linear infinite'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      letter-spacing: 0.02em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #31d7d2 0%, #7c5cff 48%, #ff7a8a 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 34px;
+      height: 1px;
+      margin-right: 12px;
+      vertical-align: middle;
+      background: currentColor;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+
+<body class="bg-mist text-slate-800 font-sans antialiased overflow-x-hidden">
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+      <div class="mt-4 flex h-16 items-center justify-between rounded-2xl border border-white/10 bg-ink/72 px-4 shadow-2xl shadow-ink/15 backdrop-blur-xl sm:px-6">
+        <a href="#top" class="group flex items-center gap-3" aria-label="合同会社TF トップへ戻る">
+          <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-cyan via-violet to-coral text-sm font-black text-white shadow-glow transition-transform duration-300 group-hover:scale-105">TF</span>
+          <span class="text-base font-black tracking-wider text-white sm:text-lg">合同会社TF</span>
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-semibold text-slate-300 md:flex">
+          <a href="#about" class="transition hover:text-cyan">私たちについて</a>
+          <a href="#services" class="transition hover:text-cyan">事業内容</a>
+          <a href="#strengths" class="transition hover:text-cyan">強み</a>
+          <a href="#message" class="transition hover:text-cyan">代表メッセージ</a>
+          <a href="#company" class="transition hover:text-cyan">会社概要</a>
+        </nav>
+
+        <button id="menu-button" type="button" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-white transition hover:bg-white/10 md:hidden" aria-label="メニューを開閉する" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+
+      <div id="mobile-menu" class="hidden rounded-b-2xl border-x border-b border-white/10 bg-ink/94 px-5 py-5 text-sm font-semibold text-slate-300 shadow-2xl backdrop-blur-xl md:hidden">
+        <nav class="grid gap-4">
+          <a href="#about" class="mobile-link transition hover:text-cyan">私たちについて</a>
+          <a href="#services" class="mobile-link transition hover:text-cyan">事業内容</a>
+          <a href="#strengths" class="mobile-link transition hover:text-cyan">強み</a>
+          <a href="#message" class="mobile-link transition hover:text-cyan">代表メッセージ</a>
+          <a href="#company" class="mobile-link transition hover:text-cyan">会社概要</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="relative flex min-h-screen items-center overflow-hidden bg-ink pt-28 text-white">
+      <canvas id="hero-canvas" class="absolute inset-0 z-0 opacity-40"></canvas>
+      <div class="absolute -left-40 top-10 h-96 w-96 rounded-full bg-cyan/20 blur-[120px]"></div>
+      <div class="absolute right-[-10rem] top-1/4 h-[34rem] w-[34rem] rounded-full bg-violet/25 blur-[140px]"></div>
+      <div class="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[28rem] rounded-full bg-coral/15 blur-[130px]"></div>
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.10),transparent_34%),linear-gradient(180deg,rgba(7,17,31,0.06),#07111F_95%)]"></div>
+
+      <div class="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 px-5 py-20 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-6">
+          <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-white/12 bg-white/7 px-4 py-2 text-xs font-bold uppercase tracking-[0.22em] text-cyan shadow-glow backdrop-blur-xl">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan opacity-60"></span>
+              <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan"></span>
+            </span>
+            SNS Growth Consulting
+          </div>
+
+          <h1 class="max-w-4xl text-4xl font-black leading-[1.14] tracking-tight sm:text-5xl lg:text-7xl">
+            価値が届く導線をつくり<br class="hidden sm:block" />
+            <span class="gradient-text">選ばれ続ける<br>ブランド</span>へ
+          </h1>
+
+          <p class="mt-7 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+            合同会社TFは、企業や個人事業主様の魅力を掘り起こし、SNSを通じて必要な人へ的確に届ける集客コンサルティング会社です。フォロワー数だけを追うのではなく、売上と信頼につながるファンコミュニティの形成を支援します。
+          </p>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a href="#services" class="group inline-flex items-center justify-center rounded-full bg-gradient-to-r from-cyan to-violet px-7 py-4 text-sm font-black text-ink shadow-glow transition hover:-translate-y-0.5 hover:shadow-2xl">
+              サービスを見る
+              <i class="fa-solid fa-arrow-right ml-3 transition group-hover:translate-x-1"></i>
+            </a>
+            <a href="#company" class="inline-flex items-center justify-center rounded-full border border-white/16 bg-white/6 px-7 py-4 text-sm font-bold text-white backdrop-blur transition hover:bg-white/12">
+              会社概要へ
+            </a>
+          </div>
+
+          <div class="mt-12 grid max-w-2xl grid-cols-3 gap-3 sm:gap-4">
+            <div class="rounded-2xl border border-white/10 bg-white/6 p-4 backdrop-blur">
+              <p class="text-2xl font-black text-white">01</p>
+              <p class="mt-1 text-xs font-semibold leading-5 text-slate-400">戦略設計</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/6 p-4 backdrop-blur">
+              <p class="text-2xl font-black text-white">02</p>
+              <p class="mt-1 text-xs font-semibold leading-5 text-slate-400">運用改善</p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/6 p-4 backdrop-blur">
+              <p class="text-2xl font-black text-white">03</p>
+              <p class="mt-1 text-xs font-semibold leading-5 text-slate-400">成果検証</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-md animate-float">
+            <div class="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-cyan/25 via-violet/20 to-coral/25 blur-2xl"></div>
+            <div class="glass relative overflow-hidden rounded-[2rem] p-5 shadow-2xl">
+              <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                <div class="flex gap-2">
+                  <span class="h-3 w-3 rounded-full bg-coral"></span>
+                  <span class="h-3 w-3 rounded-full bg-gold"></span>
+                  <span class="h-3 w-3 rounded-full bg-cyan"></span>
+                </div>
+                <span class="rounded-full bg-white/8 px-3 py-1 text-xs font-bold text-cyan">Live Metrics</span>
+              </div>
+
+              <div class="py-8">
+                <p class="text-sm font-bold text-slate-400">Account Growth</p>
+                <div class="mt-3 flex items-end justify-between gap-5">
+                  <div>
+                    <p class="text-5xl font-black tracking-tight">+342%</p>
+                    <p class="mt-2 text-sm text-slate-400">継続的な改善サイクルを可視化</p>
+                  </div>
+                  <div class="grid h-16 w-16 place-items-center rounded-2xl bg-cyan/14 text-2xl text-cyan">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="relative h-44 rounded-3xl border border-white/10 bg-ink/40 p-5">
+                <div class="absolute inset-5 grid grid-rows-4 opacity-10">
+                  <span class="border-t border-white"></span>
+                  <span class="border-t border-white"></span>
+                  <span class="border-t border-white"></span>
+                  <span class="border-t border-white"></span>
+                </div>
+                <svg class="relative h-full w-full overflow-visible" viewBox="0 0 420 180" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="heroArea" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#31D7D2" stop-opacity="0.45" />
+                      <stop offset="100%" stop-color="#31D7D2" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 155 C70 150 95 112 150 118 C220 126 220 62 285 70 C345 78 350 25 420 18 L420 180 L0 180 Z" fill="url(#heroArea)" />
+                  <path d="M0 155 C70 150 95 112 150 118 C220 126 220 62 285 70 C345 78 350 25 420 18" fill="none" stroke="#31D7D2" stroke-width="5" stroke-linecap="round" />
+                  <circle cx="150" cy="118" r="7" fill="#31D7D2" />
+                  <circle cx="285" cy="70" r="7" fill="#7C5CFF" />
+                  <circle cx="420" cy="18" r="7" fill="#FF7A8A" />
+                </svg>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3 text-xs">
+                <div class="rounded-2xl bg-white/7 p-4">
+                  <p class="text-slate-400">Reach</p>
+                  <p class="mt-1 text-lg font-black text-white">124.5K</p>
+                </div>
+                <div class="rounded-2xl bg-white/7 p-4">
+                  <p class="text-slate-400">Engagement</p>
+                  <p class="mt-1 text-lg font-black text-white">8.9%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="relative overflow-hidden bg-white py-24 sm:py-28">
+      <div class="absolute right-0 top-0 h-full w-1/2 bg-gradient-to-l from-mist to-transparent"></div>
+      <div class="relative mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
+          <div class="reveal lg:col-span-7">
+            <p class="section-label text-sm font-black uppercase tracking-[0.22em] text-violet">About TF</p>
+            <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight text-ink sm:text-5xl">
+              あなたの「価値」を磨き、<br class="hidden sm:block" />
+              最適な形で届けるパートナー。
+            </h2>
+            <div class="mt-8 space-y-5 text-base leading-8 text-slate-600">
+              <p>
+                現代のビジネスでは、見込み顧客と深くつながる設計が欠かせません。SNSはその強力な架け橋ですが、ただ投稿を続けるだけでは、本当に届けたい相手には届きません。
+              </p>
+              <p>
+                合同会社TFは、クライアント様の強み・専門性・独自性を丁寧に言語化し、Instagram、X、YouTube、LINEなどの特性に合わせた発信導線を設計します。一時的な流行に左右されず、継続的にファンを増やす仕組みづくりを伴走します。
+              </p>
+            </div>
+            <div class="mt-10 grid gap-4 sm:grid-cols-2">
+              <div class="rounded-3xl border border-line bg-mist p-6">
+                <p class="text-sm font-black text-cyan">01</p>
+                <h3 class="mt-3 text-lg font-black text-ink">伴走型コンサルティング</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-600">状況に合わせて次の一手を整理し、継続運用を支えます。</p>
+              </div>
+              <div class="rounded-3xl border border-line bg-mist p-6">
+                <p class="text-sm font-black text-violet">02</p>
+                <h3 class="mt-3 text-lg font-black text-ink">再現性のある戦略設計</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-600">属人的な感覚ではなく、検証可能な改善プロセスを構築します。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal lg:col-span-5">
+            <div class="relative rounded-[2rem] bg-ink p-6 text-white shadow-soft">
+              <div class="absolute -right-5 -top-5 h-28 w-28 rounded-full bg-cyan/25 blur-2xl"></div>
+              <div class="absolute -bottom-5 -left-5 h-28 w-28 rounded-full bg-violet/25 blur-2xl"></div>
+              <div class="relative overflow-hidden rounded-[1.5rem] bg-white/7 p-6">
+                <p class="text-sm font-bold text-cyan">Strategy Map</p>
+                <h3 class="mt-3 text-2xl font-black leading-tight">SNS運用を、点ではなく線で設計する。</h3>
+                <div class="mt-8 space-y-4">
+                  <div class="flex items-center gap-4 rounded-2xl bg-white/8 p-4">
+                    <span class="grid h-11 w-11 place-items-center rounded-xl bg-cyan/15 text-cyan"><i class="fa-solid fa-magnifying-glass-chart"></i></span>
+                    <div>
+                      <p class="font-bold">現状分析</p>
+                      <p class="text-xs text-slate-400">強み・顧客・市場を整理</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4 rounded-2xl bg-white/8 p-4">
+                    <span class="grid h-11 w-11 place-items-center rounded-xl bg-violet/15 text-violet"><i class="fa-solid fa-route"></i></span>
+                    <div>
+                      <p class="font-bold">導線設計</p>
+                      <p class="text-xs text-slate-400">認知から相談までを最適化</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-4 rounded-2xl bg-white/8 p-4">
+                    <span class="grid h-11 w-11 place-items-center rounded-xl bg-coral/15 text-coral"><i class="fa-solid fa-repeat"></i></span>
+                    <div>
+                      <p class="font-bold">改善運用</p>
+                      <p class="text-xs text-slate-400">データに基づき継続改善</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="relative overflow-hidden bg-mist py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-4xl text-center">
+          <p class="text-sm font-black uppercase tracking-[0.22em] text-cyan">Services</p>
+          <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight text-ink sm:text-5xl">事業を後押しするSNSコンサルティング</h2>
+          <p class="mt-5 text-base leading-8 text-slate-600">
+            クライアント様の特性やリソースに合わせ、集客プロセスを段階的に最適化します。<br>無理なく続けられ、成果につながる運用体制を一緒に整えます。
+          </p>
+        </div>
+
+        <div class="mt-14 grid gap-6 md:grid-cols-3">
+          <article class="reveal group rounded-[2rem] border border-line bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-cyan/12 text-2xl text-cyan transition group-hover:bg-cyan group-hover:text-ink">
+              <i class="fa-solid fa-chess-queen"></i>
+            </div>
+            <p class="mt-8 text-xs font-black uppercase tracking-[0.18em] text-slate-400">Brand Strategy</p>
+            <h3 class="mt-3 text-xl font-black leading-snug text-ink">SNS総合ブランド戦略立案</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              独自の価値を見出し、SNS上で差別化するためのアカウント設計を行います。誰に何を届けるべきかを明確化し、ブランドの軸を整えます。
+            </p>
+            <div class="mt-7 border-t border-line pt-5 text-xs font-bold text-cyan">Instagram / X / TikTok</div>
+          </article>
+
+          <article class="reveal group rounded-[2rem] border border-line bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-violet/12 text-2xl text-violet transition group-hover:bg-violet group-hover:text-white">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <p class="mt-8 text-xs font-black uppercase tracking-[0.18em] text-slate-400">Content Design</p>
+            <h3 class="mt-3 text-xl font-black leading-snug text-ink">コンテンツ企画・構成アドバイス</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              投稿コンテンツの勝ちパターンを整理し、保存・シェア・問い合わせにつながる構成を設計します。運用しやすいテンプレート化も支援します。
+            </p>
+            <div class="mt-7 border-t border-line pt-5 text-xs font-bold text-violet">投稿設計 / 添削 / 改善提案</div>
+          </article>
+
+          <article class="reveal group rounded-[2rem] border border-line bg-white p-7 shadow-soft transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
+            <div class="grid h-14 w-14 place-items-center rounded-2xl bg-coral/12 text-2xl text-coral transition group-hover:bg-coral group-hover:text-white">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <p class="mt-8 text-xs font-black uppercase tracking-[0.18em] text-slate-400">Data Growth</p>
+            <h3 class="mt-3 text-xl font-black leading-snug text-ink">データ分析 & 改善サイクル設計</h3>
+            <p class="mt-4 text-sm leading-7 text-slate-600">
+              感覚ではなくデータをもとに改善します。インサイトや反応率を分析し、次に取り組むべき施策を具体的なアクションへ落とし込みます。
+            </p>
+            <div class="mt-7 border-t border-line pt-5 text-xs font-bold text-coral">分析 / レポート / KPI設計</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="strengths" class="relative overflow-hidden bg-ink py-24 text-white sm:py-28">
+      <div class="absolute left-[-12rem] top-[-12rem] h-96 w-96 rounded-full bg-cyan/15 blur-[120px]"></div>
+      <div class="absolute bottom-[-10rem] right-[-10rem] h-96 w-96 rounded-full bg-violet/18 blur-[120px]"></div>
+      <div class="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="reveal lg:col-span-6">
+          <p class="section-label text-sm font-black uppercase tracking-[0.22em] text-cyan">Why Choose TF</p>
+          <h2 class="mt-5 text-3xl font-black leading-tight tracking-tight sm:text-5xl">なぜTFが選ばれるのか</h2>
+          <div class="mt-10 space-y-5">
+            <div class="flex gap-4 rounded-3xl border border-white/10 bg-white/6 p-5 backdrop-blur">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-cyan/12 text-cyan"><i class="fa-solid fa-handshake-angle"></i></span>
+              <div>
+                <h3 class="font-black">徹底的な伴走型アドバイス</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-400">資料を渡して終わりではなく、日々の疑問や改善判断に寄り添い、迷わず行動できる状態をつくります。</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-white/10 bg-white/6 p-5 backdrop-blur">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-violet/12 text-violet"><i class="fa-solid fa-bolt"></i></span>
+              <div>
+                <h3 class="font-black">トレンドへの迅速なキャッチアップ</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-400">変化の速いSNS環境を前提に、今すぐ実践できるノウハウをタイムリーに共有します。</p>
+              </div>
+            </div>
+            <div class="flex gap-4 rounded-3xl border border-white/10 bg-white/6 p-5 backdrop-blur">
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-coral/12 text-coral"><i class="fa-solid fa-shield-halved"></i></span>
+              <div>
+                <h3 class="font-black">中小企業・個人事業主に適した支援</h3>
+                <p class="mt-2 text-sm leading-7 text-slate-400">限られた予算や人員でも成果を狙える、等身大で続けやすい集客設計を得意としています。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal lg:col-span-6">
+          <div class="glass rounded-[2rem] p-6 sm:p-8">
+            <div class="flex flex-col gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <h3 class="text-xl font-black">SNSコンサル導入後の成長イメージ</h3>
+                <p class="mt-1 text-sm text-slate-400">戦略設計から自走化までの標準的な流れ</p>
+              </div>
+              <span class="w-fit rounded-full bg-cyan/14 px-3 py-1 text-xs font-black text-cyan">Growth Scale</span>
+            </div>
+            <div class="relative mt-8 h-72 rounded-3xl bg-white/5 p-5">
+              <div class="absolute inset-5 grid grid-rows-4 opacity-10">
+                <span class="border-t border-white"></span>
+                <span class="border-t border-white"></span>
+                <span class="border-t border-white"></span>
+                <span class="border-t border-white"></span>
+              </div>
+              <svg class="relative h-full w-full overflow-visible" viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="growthArea" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#31D7D2" stop-opacity="0.40" />
+                    <stop offset="100%" stop-color="#31D7D2" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 230 C90 220 110 190 175 182 C250 172 265 120 330 118 C420 116 420 56 520 34 L520 260 L0 260 Z" fill="url(#growthArea)" />
+                <path d="M0 230 C90 220 110 190 175 182 C250 172 265 120 330 118 C420 116 420 56 520 34" fill="none" stroke="#31D7D2" stroke-linecap="round" stroke-width="5" />
+                <circle cx="175" cy="182" r="8" fill="#31D7D2" />
+                <circle cx="330" cy="118" r="8" fill="#7C5CFF" />
+                <circle cx="520" cy="34" r="8" fill="#FF7A8A" />
+              </svg>
+            </div>
+            <div class="mt-5 grid grid-cols-3 gap-3 text-center text-xs font-bold text-slate-400">
+              <span>1ヶ月目<br />基礎設計</span>
+              <span>3ヶ月目<br />認知拡大</span>
+              <span>6ヶ月目以降<br />安定集客</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="message" class="relative overflow-hidden bg-white py-24 sm:py-28">
+      <div class="absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/5 blur-[120px]"></div>
+      <div class="reveal relative mx-auto max-w-4xl px-5 text-center sm:px-6 lg:px-8">
+        <p class="text-sm font-black uppercase tracking-[0.22em] text-violet">Message</p>
+        <h2 class="mt-5 text-3xl font-black tracking-tight text-ink sm:text-5xl">代表メッセージ</h2>
+        <div class="mx-auto mt-7 h-1 w-16 rounded-full bg-gradient-to-r from-cyan to-violet"></div>
+        <div class="mt-10 space-y-6 text-base leading-9 text-slate-600 sm:text-lg text-left">
+          <p>
+            情報があふれる時代において、ただ「良いものを作る」「発信する」だけでは、本当に必要としている人々に届きにくくなっています。
+          </p>
+          <p>
+            私たちの使命は、皆様が丹精込めて提供しているサービスや製品の本当の価値を見出し、SNSという現代の拡声器を通じて、求めるファンへ確実に届けることです。
+          </p>
+          <p>
+            ビジネスをもう一歩先へ進めたい。そんな企業様や個人事業主様の頼れる右腕として、全力で伴走し続けることをお約束いたします。
+          </p>
+        </div>
+        <div class="mx-auto mt-12 max-w-md border-t border-line pt-8">
+          <p class="text-xs font-black uppercase tracking-[0.24em] text-violet">CEO of TF LLC.</p>
+          <p class="mt-3 text-3xl font-black tracking-wider text-ink">中島 弘規</p>
+          <p class="mt-2 text-sm font-semibold text-slate-400">Hiroki Nakajima</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="company" class="bg-mist py-24 sm:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="reveal mx-auto max-w-3xl text-center">
+          <p class="text-sm font-black uppercase tracking-[0.22em] text-cyan">Company</p>
+          <h2 class="mt-5 text-3xl font-black tracking-tight text-ink sm:text-5xl">会社概要</h2>
+        </div>
+
+        <div class="reveal mx-auto mt-14 max-w-4xl overflow-hidden rounded-[2rem] border border-line bg-white shadow-soft">
+          <dl class="divide-y divide-line">
+            <div class="grid gap-3 p-6 sm:grid-cols-3 sm:p-8">
+              <dt class="text-sm font-black text-slate-500">会社名</dt>
+              <dd class="font-black text-ink sm:col-span-2">合同会社TF</dd>
+            </div>
+            <div class="grid gap-3 p-6 sm:grid-cols-3 sm:p-8">
+              <dt class="text-sm font-black text-slate-500">事業内容</dt>
+              <dd class="leading-8 text-slate-700 sm:col-span-2">集客コンサルティング事業<br />主にSNS等を使用した集客・ブランディングアドバイス</dd>
+            </div>
+            <div class="grid gap-3 p-6 sm:grid-cols-3 sm:p-8">
+              <dt class="text-sm font-black text-slate-500">代表者</dt>
+              <dd class="text-slate-700 sm:col-span-2">中島 弘規</dd>
+            </div>
+            <div class="grid gap-3 p-6 sm:grid-cols-3 sm:p-8">
+              <dt class="text-sm font-black text-slate-500">所在地</dt>
+              <dd class="space-y-4 text-slate-700 sm:col-span-2">
+                <p>〒133-0052　東京都江戸川区東小岩3-12-17</p>
+                <div class="relative overflow-hidden rounded-3xl border border-line bg-ink p-6 text-white">
+                  <div class="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-cyan/20 blur-3xl"></div>
+                  <div class="absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-violet/20 blur-3xl"></div>
+                  <div class="relative flex items-center gap-4">
+                    <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-coral"><i class="fa-solid fa-location-dot"></i></span>
+                    <div>
+                      <p class="font-black">東京都江戸川区東小岩3-12-17</p>
+                      <p class="mt-1 text-sm text-slate-400">JR総武線沿線エリアからアクセス良好</p>
+                    </div>
+                  </div>
+                </div>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/10 bg-ink py-10 text-slate-400">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-5 px-5 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
+      <a href="#top" class="flex items-center gap-3">
+        <span class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan via-violet to-coral text-xs font-black text-white">TF</span>
+        <span class="font-black tracking-wider text-white">合同会社TF</span>
+      </a>
+      <p class="text-xs font-semibold">&copy; 2026 TF LLC. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuButton.setAttribute('aria-expanded', String(!isOpen));
+      menuButton.innerHTML = isOpen ? '<i class="fa-solid fa-bars"></i>' : '<i class="fa-solid fa-xmark"></i>';
+    });
+
+    mobileLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.16 });
+
+    revealElements.forEach((element) => revealObserver.observe(element));
+
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const maxDistance = 135;
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      createParticles();
+    }
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.vx = (Math.random() - 0.5) * 0.38;
+        this.vy = (Math.random() - 0.5) * 0.38;
+        this.radius = Math.random() * 2.2 + 1;
+      }
+
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(49, 215, 210, 0.85)';
+        ctx.fill();
+      }
+    }
+
+    function createParticles() {
+      const count = window.innerWidth < 768 ? 34 : 58;
+      particles = Array.from({ length: count }, () => new Particle());
+    }
+
+    function drawLines() {
+      for (let i = 0; i < particles.length; i += 1) {
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < maxDistance) {
+            const alpha = 1 - distance / maxDistance;
+            ctx.strokeStyle = `rgba(49, 215, 210, ${alpha * 0.18})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((particle) => {
+        particle.update();
+        particle.draw();
+      });
+      drawLines();
+      requestAnimationFrame(animate);
+    }
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    animate();
+  </script>
+</body>
+</html>
